@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% comment "" %}<!DOCTYPE html>
+<html>
+  <head>
+    <title>student show</title>
+  </head>
+  <body>
+    <h1>all student list</h1>
+    
+    <a href="{% url 'student-create' %}">add student</a>
+    <ul>
+        {%for s in students %}
+        <li>
+            <a href="{% url 'student-details' s.pk %}">{{s.name}}</a>|
+            <a href="{% url 'student-edit' s.pk %}">edit</a>
+            <a href="{% url 'student-delete' s.pk %}">delete</a>
+        </li>
+        {% endfor %}
+    </ul>
+
+  </body>
+</html>{% endcomment %}
+
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<h2>Students</h2>
+
+<a href="{% url 'student-create' %}" class="btn btn-primary">
+
+Add Student
+
+</a>
+
+</div>
+
+<table class="table table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Name</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for s in students %}
+
+<tr>
+
+<td>
+
+{{ s.name }}
+
+</td>
+
+<td>
+
+<a class="btn btn-success btn-sm"
+href="{% url 'student-details' s.pk %}">
+
+View
+
+</a>
+
+<a class="btn btn-warning btn-sm"
+href="{% url 'student-edit' s.pk %}">
+
+Edit
+
+</a>
+
+<a class="btn btn-danger btn-sm"
+href="{% url 'student-delete' s.pk %}">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="2">
+
+No Student Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

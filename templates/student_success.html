@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% comment "" %}<!DOCTYPE html>
+<html>
+  <head>
+    <title>addes success</title>
+  </head>
+  <body>
+    <h1>success</h1>
+    <p>student added successfuly</p>
+    <a href="{% url 'student-create' %}">add another</a>
+    <a href="{% url 'student-list' %}">back to student list</a>
+  </body>
+</html>{% endcomment %}
+
+
+{% block content %}
+
+<div class="text-center">
+
+<h1 class="text-success">
+
+Student Saved Successfully
+
+</h1>
+
+<h3>
+
+{{student.name}}
+
+</h3>
+
+<p>
+
+{{student.email}}
+
+</p>
+
+<a href="{% url 'student-list' %}"
+class="btn btn-primary">
+
+View Students
+
+</a>
+
+</div>
+
+{% endblock %}

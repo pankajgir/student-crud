@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% comment "" %}<!DOCTYPE html>
+<html>
+  <head>
+    <title>student add</title>
+  </head>
+  <body>
+    <h1>add student here</h1>
+    <form method='post'>
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit" >submit</button>
+    </form>
+  </body>
+</html>{% endcomment %}
+
+
+{% block content %}
+
+<h2 class="mb-4">
+
+Student Registration
+
+</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{form.as_p}}
+
+<button class="btn btn-success">
+
+Save Student
+
+</button>
+
+<a href="{% url 'student-list' %}"
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+{% endblock %}
